@@ -72,10 +72,10 @@ const TEACH = teachingTimeline();
 /** Moment each motif is frozen at when the visitor prefers reduced motion. */
 const STILL: Record<Thread["motif"], number> = {
   agents: 1,
-  research: 1.6,
+  research: 2,
   product: 4,
   data: 4.4,
-  security: 1.2,
+  security: 2.4,
   teaching: 4.4,
 };
 
@@ -108,7 +108,7 @@ function Motif({ kind }: { kind: Thread["motif"] }) {
       );
     }
     case "research": {
-      // Contour lines of a search landscape; a probe walks one contour while a sweep rings out from the optimum.
+      // Contour lines of a search landscape; two probes walk the contours around the optimum.
       const rings = Array.from({ length: 9 }, (_, i) => i);
       const ringD = (i: number) => {
         const rx = 30 + i * 15;
@@ -121,10 +121,6 @@ function Motif({ kind }: { kind: Thread["motif"] }) {
           {rings.map((i) => (
             <path key={i} className={i % 3 === 0 ? "" : "fm-thin"} d={ringD(i)} />
           ))}
-          <circle cx="198" cy="306" r="10" className="fm-thin">
-            <animate attributeName="r" values="8;120" dur="4s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.8;0" dur="4s" repeatCount="indefinite" />
-          </circle>
           <circle cx="198" cy="306" r="6" className="fm-fill" />
           <circle r="5" className="fm-dot">
             <animateMotion dur="9s" repeatCount="indefinite" path={ringD(6)} />
@@ -197,7 +193,10 @@ function Motif({ kind }: { kind: Thread["motif"] }) {
       );
     }
     case "security": {
-      // The padlock snaps shut and a wave of verified cells ripples out from it.
+      // A real padlock: the long leg stays seated while the short leg lifts out and the
+      // shackle swings open around it, then swings back and drops shut. Locking sends a
+      // wave of verified cells out from the lock.
+      const LOCK = "5s";
       const cells = [];
       const cx = 186;
       const cy = 322;
@@ -209,12 +208,12 @@ function Motif({ kind }: { kind: Thread["motif"] }) {
             const a = (Math.PI / 3) * k + Math.PI / 6;
             return `${(x + Math.cos(a) * 20).toFixed(1)},${(y + Math.sin(a) * 20).toFixed(1)}`;
           }).join(" ");
-          const a = 0.2 + (Math.hypot(x - cx, y - cy) / 170) * 0.45;
+          const a = 0.24 + (Math.hypot(x - cx, y - cy) / 170) * 0.38;
           cells.push(
             <g key={`${r}-${c}`}>
               <polygon points={hex} className={(r * 7 + c * 3) % 11 === 0 ? "fm-fill-soft" : "fm-thin"} />
               <polygon points={hex} className="fm-fill" opacity="0">
-                <animate attributeName="opacity" values="0;0;0.32;0;0" keyTimes={`0;${f(a)};${f(a + 0.06)};${f(a + 0.22)};1`} dur="4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0;0;0.32;0;0" keyTimes={`0;${f(a)};${f(a + 0.05)};${f(a + 0.2)};1`} dur={LOCK} repeatCount="indefinite" />
               </polygon>
             </g>,
           );
@@ -222,11 +221,17 @@ function Motif({ kind }: { kind: Thread["motif"] }) {
       return (
         <g className="fm">
           {cells}
-          <rect x="150" y="300" width="72" height="58" rx="8" className="fm-fill" />
+          {/* shackle: lifts, then rotates about its long left leg (x = 166) */}
           <g>
-            <animateTransform attributeName="transform" type="translate" values="0 -12;0 -12;0 0;0 0;0 -12" keyTimes="0;0.12;0.2;0.86;1" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0.5 0 0.9 0.6;0 0 1 1;0.3 0 0.2 1" />
-            <path d="M166 300 v-16 a20 20 0 0 1 40 0 v16" strokeWidth="5" />
+            <animateTransform attributeName="transform" type="translate" values="0 -14;0 -14;0 0;0 0;0 -14;0 -14" keyTimes="0;0.16;0.24;0.7;0.78;1" dur={LOCK} repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0.6 0 0.9 0.5;0 0 1 1;0.2 0.6 0.4 1;0 0 1 1" />
+            <g transform="translate(166 0)">
+              <g>
+                <animateTransform attributeName="transform" type="scale" values="-1 1;-1 1;1 1;1 1;-1 1;-1 1" keyTimes="0;0.06;0.16;0.78;0.9;1" dur={LOCK} repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.55 1;0 0 1 1;0.45 0 0.55 1;0 0 1 1" />
+                <path d="M0 322 V284 a20 20 0 0 1 40 0 v16" strokeWidth="5" />
+              </g>
+            </g>
           </g>
+          <rect x="150" y="300" width="72" height="58" rx="8" className="fm-fill" />
           <circle cx="186" cy="324" r="6" fill="var(--cover)" stroke="none" />
           <path d="M186 326 v12" stroke="var(--cover)" strokeWidth="4" />
         </g>
