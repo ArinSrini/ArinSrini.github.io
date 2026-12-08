@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg{fill:#0b0c0e}.t{fill:#eceae4}
+    @media (prefers-color-scheme: light){.bg{fill:#141414}}
+  </style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <text x="11" y="42" class="t" font-family="Instrument Sans, Inter, system-ui, sans-serif" font-weight="650" font-size="27" letter-spacing="-1.5">AS</text>
+  <circle cx="50" cy="40" r="3.6" fill="#2f6bff"/>
+</svg>

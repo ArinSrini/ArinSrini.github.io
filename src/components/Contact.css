@@ -1,0 +1,206 @@
+.contact {
+  padding-bottom: clamp(120px, 16vh, 200px);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px clamp(32px, 5vw, 96px);
+  align-items: end;
+}
+.contact-copy {
+  display: grid;
+  gap: 28px;
+}
+.contact-title {
+  font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5.25rem);
+  line-height: 0.96;
+}
+.contact-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: clamp(1.2rem, 0.9rem + 1.2vw, 1.9rem);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  transition: border-color 0.3s;
+  margin-bottom: 28px;
+}
+.email:hover {
+  border-color: var(--text);
+}
+.email-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.email:hover .email-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.email-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.email-hint {
+  color: var(--muted);
+  min-width: 4.5em;
+  text-align: left;
+}
+
+.elsewhere {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.goo {
+  position: relative;
+}
+.goo-slot {
+  position: absolute !important;
+  left: 116px;
+  top: 108px;
+}
+.goo-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--bg);
+}
+.goo-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.goo-item svg {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s, transform 0.4s var(--ease-out);
+}
+.goo-item.is-open svg {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+.goo-main svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  transition: transform 0.5s var(--ease-out);
+}
+.goo-main.is-open svg {
+  transform: rotate(45deg);
+}
+.goo-btn:active {
+  transform: scale(0.94);
+}
+.elsewhere-label {
+  margin-top: -6px;
+  font-size: 0.85rem;
+}
+
+.form-beam {
+  border-radius: var(--radius-l);
+}
+.form {
+  display: grid;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  min-height: 460px;
+}
+.fld {
+  display: grid;
+  gap: 8px;
+}
+.fld > span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.fld input,
+.fld textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+.fld input::placeholder,
+.fld textarea::placeholder {
+  color: var(--faint);
+}
+.fld input:focus,
+.fld textarea:focus {
+  outline: none;
+  border-color: var(--text);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.fld [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.fld-err {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: var(--accent);
+  min-height: 1.1em;
+  margin-top: -2px;
+}
+.form-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.form-note {
+  font-size: 0.85rem;
+}
+.send:disabled {
+  cursor: progress;
+}
+.form-done {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  justify-items: start;
+}
+.done-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.done-check svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}

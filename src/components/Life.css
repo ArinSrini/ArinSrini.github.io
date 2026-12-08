@@ -1,0 +1,437 @@
+.sports {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.sport {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out);
+}
+.sport:hover {
+  transform: translateY(-3px);
+}
+.sport-viz {
+  aspect-ratio: 32 / 22;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.sport-text {
+  padding: 20px 22px 24px;
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.sport-text h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.sport-text p {
+  font-size: 0.95rem;
+}
+
+/* sport visuals */
+.sv {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  --chelsea: #2b5fd9;
+}
+[data-theme="light"] .sv {
+  --chelsea: #034694;
+}
+.sv-line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.sv-mono {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+/* cricket */
+.sv {
+  --grass-a: #2c5631;
+  --grass-b: #305d35;
+}
+[data-theme="light"] .sv {
+  --grass-a: #6fa463;
+  --grass-b: #78ad6b;
+}
+.sv-grass-a {
+  fill: var(--grass-a);
+}
+.sv-grass-b {
+  fill: var(--grass-b);
+}
+.sv-rope {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
+}
+.sv-circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.sv-strip {
+  fill: #d8c597;
+}
+.sv-crease {
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+.sv-stumps {
+  stroke: #3b2a1a;
+  stroke-width: 1;
+}
+.sv-fielder {
+  fill: #13161a;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.sv-shot {
+  stroke-linecap: round;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: sv-shot 6s var(--ease-out) infinite;
+}
+.sv-shot.r1 {
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1.2;
+}
+.sv-shot.r4 {
+  stroke: #ffd43b;
+  stroke-width: 2;
+}
+.sv-shot.r6 {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+@keyframes sv-shot {
+  0% {
+    stroke-dashoffset: var(--len);
+    opacity: 1;
+  }
+  22%,
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* tennis */
+.sv-court-out {
+  fill: #23406e;
+}
+.sv-court-in {
+  fill: #3266a8;
+}
+.sv-court-lines {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+.sv-net {
+  stroke: #f2f2f2;
+  stroke-width: 2.4;
+}
+.sv-serve {
+  fill: #ffd43b;
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sv-pop 2.7s var(--ease-out) infinite;
+}
+.sv-arc {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+.sv-tball {
+  fill: #d7f04a;
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 0.6;
+}
+.sv-post {
+  fill: #f2f2f2;
+}
+@keyframes sv-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  15%,
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* football */
+.sv-pass {
+  stroke: var(--chelsea);
+  stroke-width: 1.4;
+}
+.sv-player {
+  fill: var(--chelsea);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+.sv-route {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+  opacity: 0.6;
+}
+.sv-ball {
+  fill: var(--accent);
+}
+
+/* f1 */
+.sv-f1 {
+  --f1-edge: #2b2e3a;
+  --f1-tar: #0c0d14;
+}
+[data-theme="light"] .sv-f1 {
+  --f1-edge: #23263a;
+  --f1-tar: #0c0d14;
+}
+.f1-edge,
+.f1-tarmac,
+.f1-sector,
+.f1-comet,
+.f1-drs {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f1-edge {
+  stroke: var(--f1-edge);
+  stroke-width: 34;
+}
+.f1-tarmac {
+  stroke: var(--f1-tar);
+  stroke-width: 26;
+}
+.f1-sector {
+  stroke-width: 6;
+  opacity: 0.9;
+}
+.f1-sector.s1 {
+  stroke: #ff2d2d;
+}
+.f1-sector.s2 {
+  stroke: #27a9e1;
+}
+.f1-sector.s3 {
+  stroke: #ffd400;
+}
+.f1-comet {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 70 930;
+  stroke-dashoffset: 1070;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+.f1-drs {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f1-edge {
+  stroke: var(--f1-edge);
+  stroke-width: 34;
+}
+.f1-tarmac {
+  stroke: var(--f1-tar);
+  stroke-width: 26;
+}
+.f1-sector {
+  stroke-width: 6;
+  opacity: 0.9;
+}
+.f1-sector.s1 {
+  stroke: #ff2d2d;
+}
+.f1-sector.s2 {
+  stroke: #27a9e1;
+}
+.f1-sector.s3 {
+  stroke: #ffd400;
+}
+.f1-comet {
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-dasharray: 70 930;
+  stroke-dashoffset: 1070;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+@keyframes f1-lap {
+  from {
+    stroke-dashoffset: 1070;
+  }
+  to {
+    stroke-dashoffset: 70;
+  }
+}
+.f1-drs {
+  stroke: #22c55e;
+  stroke-width: 8;
+  stroke-dasharray: 4 6;
+  stroke-linecap: butt;
+  animation: f1-drs 1.6s linear infinite;
+}
+@keyframes f1-drs {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.f1-det {
+  fill: #22c55e;
+  stroke: #0c0d14;
+  stroke-width: 4;
+}
+.f1-trap {
+  fill: #ff2bd6;
+  stroke: #0c0d14;
+  stroke-width: 4;
+}
+.f1-flag rect {
+  fill: #0c0d14;
+}
+.f1-flag .f1-flag-w {
+  fill: #fff;
+}
+.f1-turn circle {
+  fill: #13141c;
+  stroke: var(--f1-edge);
+  stroke-width: 3;
+}
+.f1-turn text {
+  fill: #fff;
+  font-family: var(--font-mono);
+  font-size: 27px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.f1-car {
+  fill: #fff;
+  stroke: #ff2d2d;
+  stroke-width: 5;
+}
+.sv-purple {
+  fill: #a855f7;
+}
+.sv-green {
+  fill: #22c55e;
+}
+.sv-yellow {
+  fill: #ca9a04;
+}
+
+/* travel */
+.travel {
+  margin-top: clamp(72px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 40px clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.travel-copy {
+  display: grid;
+  gap: 16px;
+}
+.travel-copy > p {
+  max-width: 44ch;
+}
+.places {
+  margin-top: 12px;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.place {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition: color 0.2s, padding 0.35s var(--ease-out);
+}
+.place svg {
+  width: 16px;
+  height: 16px;
+  color: var(--faint);
+  transition: color 0.2s;
+}
+.place:hover,
+.place.is-active {
+  padding-left: 10px;
+}
+.place.is-active svg,
+.place:hover svg {
+  color: var(--accent);
+}
+.place.is-home svg {
+  color: var(--text);
+}
+.globe {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.globe canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+  cursor: grab;
+  touch-action: pan-y;
+  contain: layout paint size;
+}
+.globe canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 1100px) {
+  .sports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .travel {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .sports {
+    grid-template-columns: 1fr;
+  }
+}

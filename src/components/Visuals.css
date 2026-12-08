@@ -1,0 +1,200 @@
+.pv {
+  width: 100%;
+  height: 100%;
+  --v-fg: #eceae4;
+  --v-dim: rgba(236, 234, 228, 0.14);
+  --v-mid: rgba(236, 234, 228, 0.35);
+  --v-acc: var(--accent);
+}
+.v-cell {
+  fill: var(--v-dim);
+}
+.v-hot {
+  fill: var(--v-dim);
+  animation: v-hot 2.8s ease-in-out infinite;
+}
+@keyframes v-hot {
+  0%,
+  100% {
+    fill: var(--v-dim);
+  }
+  30%,
+  60% {
+    fill: var(--v-acc);
+  }
+}
+.v-link,
+.v-line,
+.v-axis,
+.v-curve,
+.v-check {
+  fill: none;
+  stroke: var(--v-mid);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.v-link {
+  stroke: var(--v-acc);
+  stroke-dasharray: 4 4;
+  animation: v-dash 1.2s linear infinite;
+}
+@keyframes v-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.v-accent-stroke {
+  stroke: var(--v-acc) !important;
+}
+.v-accent-fill {
+  fill: var(--v-acc);
+}
+.v-fg-fill {
+  fill: var(--v-fg);
+}
+.v-mono {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--v-mid);
+}
+.v-mono.v-accent-fill {
+  fill: var(--v-acc);
+}
+.v-cipher {
+  fill: var(--v-mid);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-flick 1.1s steps(3) infinite;
+}
+@keyframes v-flick {
+  0% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.6);
+  }
+}
+.v-bg {
+  fill: #0e0f12;
+}
+.v-scan-rect {
+  transform-box: fill-box;
+  transform-origin: right;
+  animation: v-reveal 3.2s var(--ease-in-out) infinite alternate;
+}
+@keyframes v-reveal {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.v-scanline {
+  stroke: var(--v-acc);
+  stroke-width: 1.5;
+  animation: v-scan 3.2s var(--ease-in-out) infinite alternate;
+}
+@keyframes v-scan {
+  to {
+    transform: translateX(242px);
+  }
+}
+.v-curve {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: v-draw 3.4s var(--ease-out) infinite;
+}
+@keyframes v-draw {
+  0% {
+    stroke-dashoffset: 300;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.v-q {
+  fill: var(--v-mid);
+  animation: v-q 3s ease-in-out infinite;
+}
+@keyframes v-q {
+  0%,
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.v-ticket {
+  fill: none;
+  stroke: var(--v-mid);
+  stroke-width: 1.2;
+}
+.v-last {
+  stroke: var(--v-acc);
+}
+.v-check {
+  stroke: var(--v-acc);
+  stroke-width: 2;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: v-check 2.4s var(--ease-out) infinite;
+}
+@keyframes v-check {
+  0%,
+  40% {
+    stroke-dashoffset: 30;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.v-punch {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: v-punch 1.6s var(--ease-out) infinite;
+}
+@keyframes v-punch {
+  0%,
+  60%,
+  100% {
+    transform: scaleX(0.3);
+  }
+  70% {
+    transform: scaleX(1.6);
+  }
+}
+.v-hp2 {
+  transform-box: fill-box;
+  transform-origin: right;
+  animation: v-hp 1.6s steps(1) infinite;
+}
+@keyframes v-hp {
+  0%,
+  70% {
+    transform: scaleX(1);
+  }
+  71%,
+  100% {
+    transform: scaleX(0.82);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv * {
+    animation: none !important;
+  }
+  .v-curve,
+  .v-check {
+    stroke-dashoffset: 0;
+  }
+}

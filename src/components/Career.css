@@ -1,0 +1,204 @@
+.li-chip {
+  margin-top: 20px;
+}
+.li-chip svg:first-child {
+  width: 12px;
+  height: 12px;
+}
+.roles {
+  border-top: 1px solid var(--line);
+}
+.role {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
+  gap: 14px 48px;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.role-when {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+.role-main {
+  display: grid;
+  gap: 14px;
+  max-width: 76ch;
+}
+.role-title {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.65rem);
+  letter-spacing: -0.02em;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.role-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+.role-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.8em;
+}
+.role-points {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+.role-points li {
+  position: relative;
+  padding-left: 20px;
+}
+.role-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.75em;
+  width: 8px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.role-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.badge-when {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.badge.is-passion {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.badge svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--accent);
+}
+
+.edu-grid {
+  margin-top: clamp(72px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.edu,
+.certs {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.edu ul {
+  display: grid;
+  gap: 26px;
+}
+.edu-item {
+  display: grid;
+  gap: 6px;
+}
+.edu-item + .edu-item {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.edu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.edu-school {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+.edu-score {
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.edu-note {
+  font-size: 0.95rem;
+}
+.edu-note:first-of-type {
+  margin-top: 6px;
+}
+.cert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 16px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.98rem;
+}
+.cert svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+  transition: transform 0.35s var(--ease-out), color 0.2s;
+}
+.cert:hover svg {
+  transform: translate(2px, -2px);
+  color: var(--accent);
+}
+
+.quotes {
+  margin-top: clamp(72px, 9vw, 120px);
+}
+.quotes ul {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.quote {
+  display: grid;
+  gap: 20px;
+  align-content: space-between;
+  padding: 28px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+}
+.quote blockquote {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.quote p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .role,
+  .edu-grid,
+  .quotes ul {
+    grid-template-columns: 1fr;
+  }
+  .role-when {
+    flex-direction: row;
+    gap: 14px;
+  }
+}

@@ -1,0 +1,208 @@
+.flag {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: clamp(32px, 4vw, 64px);
+  padding: clamp(24px, 3.5vw, 48px);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.flag-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.flag-title {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.flag-summary {
+  font-size: 1.08rem;
+  max-width: 52ch;
+}
+.flag-points {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+.flag-points li {
+  position: relative;
+  padding-left: 20px;
+}
+.flag-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+.flag-results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 8px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.flag-results dt {
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.flag-results dd {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  max-width: 30ch;
+}
+.flag-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.flag-diagram {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-m);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.diagram-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.run {
+  cursor: pointer;
+  background: var(--surface);
+}
+.run:hover:not(:disabled) {
+  border-color: var(--text);
+}
+.run:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.run-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.diagram {
+  width: 100%;
+  height: auto;
+}
+.grid-dot {
+  fill: var(--line-strong);
+}
+.edge {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  transition: stroke 0.35s;
+}
+.edge.dashed {
+  stroke-dasharray: 3 4;
+}
+.edge.on {
+  stroke: var(--accent);
+}
+.pulse {
+  fill: var(--accent);
+  opacity: 0.85;
+}
+.diagram.is-running .pulse {
+  opacity: 1;
+}
+.node {
+  cursor: default;
+  outline: none;
+}
+.node rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  transition: fill 0.35s, stroke 0.35s;
+}
+.node .n-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--text);
+  transition: fill 0.35s;
+}
+.node .n-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: var(--muted);
+  transition: fill 0.35s;
+}
+.node.on rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.node.on .n-label,
+.node.on .n-sub {
+  fill: var(--on-accent);
+}
+.node:focus-visible rect {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.flag-beam {
+  border-radius: var(--radius-m);
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: 96px;
+}
+.diagram-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 3.6em;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .flag {
+    grid-template-columns: 1fr;
+  }
+  .flag-beam {
+    order: -1;
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+}
+.orb-slot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+.orb-slot:empty {
+  width: 0;
+  margin: 0;
+}
+.diagram-caption:has(.orb-slot:empty) {
+  gap: 0;
+}

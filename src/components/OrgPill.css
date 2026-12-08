@@ -1,0 +1,26 @@
+.org-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #83ca52;
+  flex: none;
+  transition: transform 0.2s var(--ease-out), filter 0.2s;
+}
+.org-pill img {
+  height: 10.5px;
+  width: auto;
+  display: block;
+}
+.org-pill.is-md {
+  height: 30px;
+  padding: 0 13px;
+}
+.org-pill.is-md img {
+  height: 14px;
+}
+a.org-pill:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
