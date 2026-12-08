@@ -119,7 +119,7 @@ export function Hero({ ready }: { ready: boolean }) {
               Selected Work <ArrowDown />
             </a>
             <a className="btn btn-ghost" href={asset(site.resume)} target="_blank" rel="noreferrer">
-              <FileText /> Résumé
+              <FileText /> Resume
             </a>
           </div>
         </div>

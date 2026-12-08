@@ -65,9 +65,15 @@ export function Work() {
                       </a>
                     ))}
                   </span>
-                  <span className="row-arrow" aria-hidden>
+                  <a
+                    className="row-arrow"
+                    href={(p.links.find((l) => l.label === "Repo") ?? p.links[0]).href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${p.name} on GitHub`}
+                  >
                     <ArrowUpRight />
-                  </span>
+                  </a>
                 </div>
                 <span className="row-visual-inline" aria-hidden>
                   <ProjectVisual kind={p.visual} />

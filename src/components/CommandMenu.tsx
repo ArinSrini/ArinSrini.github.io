@@ -31,7 +31,7 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
           setToast("Email Copied");
         },
       },
-      { id: "resume", label: "Open Résumé", group: "Links", icon: <FileText />, run: () => window.open(asset(site.resume), "_blank") },
+      { id: "resume", label: "Open Resume", group: "Links", icon: <FileText />, run: () => window.open(asset(site.resume), "_blank") },
       { id: "li", label: "LinkedIn", group: "Links", icon: <LinkedIn />, run: () => window.open(site.links.linkedin, "_blank") },
       { id: "gh", label: "GitHub", group: "Links", icon: <BrandSvg slug="github" />, run: () => window.open(site.links.github, "_blank") },
       { id: "x", label: "X", group: "Links", icon: <BrandSvg slug="x" />, run: () => window.open(site.links.x, "_blank") },
@@ -40,7 +40,9 @@ export function CommandMenu({ open, onClose }: { open: boolean; onClose: () => v
     [],
   );
 
-  const list = cmds.filter((c) => (c.label + " " + c.group).toLowerCase().includes(q.toLowerCase()));
+  // Accent-insensitive, so "resume" also finds "résumé"-style labels.
+  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const list = cmds.filter((c) => fold(c.label + " " + c.group).includes(fold(q)));
 
   useEffect(() => {
     setScrollLocked(open);

@@ -487,7 +487,7 @@ export const publications: Publication[] = [
     venue: "IEEE ICSCSS 2025 · Coimbatore",
     year: "2025",
     authors: "Srinivasan Arindham, Narayanan Anirudh, Dr. Christopher Columbus C",
-    role: "First Author · Presented",
+    role: "First Author · Presenter",
     summary:
       "Compares collaborative, popularity-based and random filtering for movie recommendation. Films are represented from enriched metadata (genres, cast, crew, keywords) using CountVectorizer and cosine similarity, inside a hybrid framework with external API integration. Across a broad set of metrics, the hybrid approach improves accuracy and novelty while easing cold-start and data-sparsity problems.",
     links: [
@@ -502,7 +502,7 @@ export const publications: Publication[] = [
     venue: "IEEE AI-Driven Smart Healthcare for Society 5.0 · Kolkata",
     year: "2025",
     authors: "Dr. Narayanan Ganesh, Aravind Shankar R, Srinivasan Arindham, Arvind Venkat Ramanan",
-    role: "Led Analysis · Presented",
+    role: "Led Analysis · Presenter",
     summary:
       "Metaheuristics find good solutions to large, nonlinear problems where conventional methods struggle. This paper benchmarks the Black-winged Kite Algorithm against the Ant Lion and Grey Wolf optimizers on convergence speed, solution accuracy and robustness, mapping the strengths and limits of each for real-world optimisation and laying groundwork for future BWKA research.",
     links: [
@@ -576,6 +576,7 @@ export const roles: Role[] = [
   },
   {
     org: "TVS Electronics",
+    orgUrl: "https://www.tvselectronics.in/",
     title: "Product Development Intern",
     when: "Jan – Jul 2024",
     where: "Chennai",
@@ -586,6 +587,7 @@ export const roles: Role[] = [
   },
   {
     org: "Bosch Global Software Technologies",
+    orgUrl: "https://www.bosch-softwaretechnologies.com/en/",
     title: "Digital Twin Intern",
     when: "Oct – Dec 2023",
     where: "Bengaluru",
@@ -604,16 +606,17 @@ export const education = [
     where: "Chennai",
     score: "9.17 / 10 CGPA",
     notes: [
-      "Top grade in Artificial Intelligence and in Information Security Management",
-      "Machine Learning · Design & Analysis of Algorithms · Probability & Statistics · OS · DBMS",
+      "Top Grades in Artificial Intelligence, Machine Learning, Design & Analysis of Algorithms and much more",
+      "Microsoft Student Ambassador",
+      "Microsoft Innovations Club",
     ],
   },
   {
     school: "Padma Seshadri Bala Bhavan",
-    degree: "AISSCE (CBSE), Science",
+    degree: "CBSE, Science with Biology",
     when: "2013 – 2021",
     where: "Chennai",
-    score: "94.6%",
+    score: "AISSCE - 94.6%",
     notes: [],
   },
 ];

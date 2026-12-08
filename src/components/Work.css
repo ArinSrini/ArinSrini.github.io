@@ -64,6 +64,9 @@
 .row-arrow {
   grid-area: arrow;
   justify-self: end;
+  position: relative;
+  z-index: 1; /* sits above the row's stretched name link */
+  color: inherit;
   width: 36px;
   height: 36px;
   display: grid;
@@ -78,6 +81,10 @@
 }
 .row:hover .row-name {
   transform: translateX(6px);
+}
+.row-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 .row:hover .row-arrow {
   background: var(--accent);

@@ -18,7 +18,7 @@ const elsewhere = [
   { label: "GitHub", href: site.links.github, icon: <BrandSvg slug="github" /> },
   { label: "X", href: site.links.x, icon: <BrandSvg slug="x" /> },
   { label: "Google Scholar", href: site.links.scholar, icon: <BrandSvg slug="googlescholar" /> },
-  { label: "Résumé", href: asset(site.resume), icon: <FileText /> },
+  { label: "Resume", href: asset(site.resume), icon: <FileText /> },
 ].map((l, i, all) => ({ ...l, ...fan(i, all.length) }));
 
 function Elsewhere() {

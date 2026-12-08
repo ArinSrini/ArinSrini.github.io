@@ -29,7 +29,7 @@ Other commands:
 Almost everything the site says lives in **`src/content.ts`**: the headline, links, threads, case study,
 projects, publications, roles, education, sports and places. Change it there; no component needs editing.
 
-- Résumé: replace `public/Arindham-Srinivasan-Resume.pdf` (keep the file name).
+- Resume: replace `public/Arindham-Srinivasan-Resume.pdf` (keep the file name).
 - Recommender quotes are written but hidden. Set `showTestimonials: true` in `src/content.ts` once each person
   is happy to be quoted publicly.
 - Portrait: the hero's dots come from `public/portrait.png` (one dot per pixel) and resolve into `public/portrait.webp`. To use a different photo:
