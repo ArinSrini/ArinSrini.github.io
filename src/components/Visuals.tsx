@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Project } from "../content";
 import "./Visuals.css";
 
@@ -51,6 +52,7 @@ function Voice() {
 }
 
 function Restore() {
+  const clipId = `v-restore-clip-${useId().replace(/:/g, "")}`;
   const clean = [];
   const noisy = [];
   for (let r = 0; r < 8; r++)
@@ -65,12 +67,12 @@ function Restore() {
   return (
     <>
       <defs>
-        <clipPath id="v-restore-clip">
+        <clipPath id={clipId}>
           <rect x="20" y="0" width="242" height={H} className="v-scan-rect" />
         </clipPath>
       </defs>
       <g>{clean}</g>
-      <g clipPath="url(#v-restore-clip)">
+      <g clipPath={`url(#${clipId})`}>
         <rect x="20" y="20" width="242" height="140" className="v-bg" />
         {noisy}
       </g>

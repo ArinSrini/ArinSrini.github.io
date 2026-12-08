@@ -525,7 +525,7 @@ export const publications: Publication[] = [
 export const questions = [
   { tag: "Missing Evidence", q: "How can a system tell that relevant evidence is missing from what it retrieved?" },
   { tag: "Conflicting Sources", q: "How should it reconcile sources that disagree, or are structured differently?" },
-  { tag: "Calibrated Uncertainty", q: "How should it communicate uncertainty, and how do we evaluate that it did so honestly?" },
+  { tag: "Calibrated Uncertainty", q: "How should it communicate uncertainty, and how do we evaluate that it did reliably?" },
 ];
 
 /* ---------------------------------------------------------------- Career */

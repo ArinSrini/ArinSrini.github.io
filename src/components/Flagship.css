@@ -161,7 +161,7 @@
   stroke: var(--text);
   stroke-width: 2;
 }
-.flag-beam {
+.flag > .flag-beam {
   border-radius: var(--radius-m);
   min-width: 0;
   align-self: start;
@@ -183,9 +183,10 @@
   .flag {
     grid-template-columns: 1fr;
   }
-  .flag-beam {
+  .flag > .flag-beam {
     order: -1;
-    position: static;
+    position: relative;
+    top: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
