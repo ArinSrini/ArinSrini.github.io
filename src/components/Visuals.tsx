@@ -94,16 +94,50 @@ function Optim() {
   );
 }
 
+/* Remote Bites: hold the last samosas from your seat, the kitchen ticket moves
+   New → Cooking → Packed → Ready, and you leave at 1:04 to arrive as it's plated. */
 function Bites() {
+  const sold = [0, 1, 2, 3, 5, 8];
+  const stages = ["new", "cooking", "packed", "ready"];
   return (
     <>
-      {Array.from({ length: 8 }, (_, i) => (
-        <circle key={i} cx={28 + i * 22} cy={90} r="7" className="v-q" style={{ animationDelay: `${i * 0.25}s` }} />
+      {/* diner app */}
+      <rect x="18" y="16" width="80" height="148" rx="13" className="v-ticket" />
+      <path d="M48 24 H68" className="v-line" />
+      <text x="28" y="44" className="v-mono">samosa</text>
+      {Array.from({ length: 10 }, (_, i) => (
+        <circle
+          key={i}
+          cx={32 + (i % 5) * 12}
+          cy={i < 5 ? 56 : 68}
+          r="3.4"
+          className={i === 6 ? "v-rb-mine" : sold.includes(i) ? "v-rb-sold" : "v-cell"}
+        />
       ))}
-      <rect x="198" y="52" width="62" height="76" rx="8" className="v-ticket" />
-      <text x="208" y="76" className="v-mono">#042</text>
-      <text x="208" y="96" className="v-mono v-accent-fill">ready</text>
-      <path d="M208 108 H250" className="v-line" />
+      <text x="28" y="92" className="v-mono">− 1 +</text>
+      <path d="M28 104 H86 M28 114 H72" className="v-line v-rb-thin" />
+      <rect x="28" y="130" width="60" height="20" rx="10" className="v-accent-fill v-rb-tap" />
+      <text x="58" y="143" className="v-mono v-rb-on" textAnchor="middle">pay</text>
+
+      {/* the walk */}
+      <text x="137" y="112" className="v-mono v-rb-leave" textAnchor="middle">leave 1:04</text>
+      <path d="M102 126 H172" className="v-line v-rb-route" />
+      <circle cx="104" cy="126" r="4" className="v-accent-fill v-rb-walker" />
+
+      {/* kitchen ticket */}
+      <rect x="176" y="16" width="86" height="148" rx="11" className="v-ticket" />
+      <text x="188" y="38" className="v-mono">#042</text>
+      <path d="M188 46 H250" className="v-line v-rb-thin" />
+      {stages.map((st, i) => (
+        <g key={st}>
+          <circle cx="192" cy={62 + i * 22} r="4" className={`v-cell v-rb-s${i + 1}`} />
+          <text x="202" y={65 + i * 22} className={`v-mono v-rb-l${i + 1}`}>
+            {st}
+          </text>
+        </g>
+      ))}
+      <path d="M188 150 l5 5 l10 -11" className="v-check v-rb-check" />
+      <text x="212" y="155" className="v-mono v-rb-time">1:10</text>
     </>
   );
 }

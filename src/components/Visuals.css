@@ -189,6 +189,87 @@
     transform: scaleX(0.82);
   }
 }
+/* Remote Bites — one 6s loop: hold → pay → ticket advances → walk arrives at "ready" */
+.v-rb-sold {
+  fill: var(--v-mid);
+}
+.v-rb-thin {
+  stroke: var(--v-dim);
+}
+.v-rb-on {
+  fill: #fff;
+}
+.v-rb-mine {
+  fill: var(--v-dim);
+  animation: v-rb-mine 6s ease-in-out infinite;
+}
+@keyframes v-rb-mine {
+  0%, 4% { fill: var(--v-dim); }
+  9%, 94% { fill: var(--v-acc); }
+  100% { fill: var(--v-dim); }
+}
+.v-rb-tap {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: v-rb-tap 6s ease-in-out infinite;
+}
+@keyframes v-rb-tap {
+  0%, 6% { transform: none; opacity: 0.55; }
+  9% { transform: scale(0.92); opacity: 1; }
+  13%, 94% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0.55; }
+}
+.v-rb-route {
+  stroke-dasharray: 3 4;
+}
+.v-rb-walker {
+  animation: v-rb-walk 6s var(--ease-in-out) infinite;
+}
+@keyframes v-rb-walk {
+  0%, 44% { transform: none; opacity: 0; }
+  47% { transform: none; opacity: 1; }
+  72%, 94% { transform: translateX(64px); opacity: 1; }
+  100% { transform: translateX(64px); opacity: 0; }
+}
+.v-rb-leave {
+  animation: v-rb-leave 6s ease-in-out infinite;
+}
+@keyframes v-rb-leave {
+  0%, 40% { fill: var(--v-mid); }
+  46%, 70% { fill: var(--v-acc); }
+  76%, 100% { fill: var(--v-mid); }
+}
+.v-rb-s1 { animation: v-rb-s1 6s ease-out infinite; }
+.v-rb-s2 { animation: v-rb-s2 6s ease-out infinite; }
+.v-rb-s3 { animation: v-rb-s3 6s ease-out infinite; }
+.v-rb-s4 { animation: v-rb-s4 6s ease-out infinite; }
+@keyframes v-rb-s1 { 0%, 12% { fill: var(--v-dim); } 15%, 94% { fill: var(--v-acc); } 100% { fill: var(--v-dim); } }
+@keyframes v-rb-s2 { 0%, 30% { fill: var(--v-dim); } 33%, 94% { fill: var(--v-acc); } 100% { fill: var(--v-dim); } }
+@keyframes v-rb-s3 { 0%, 50% { fill: var(--v-dim); } 53%, 94% { fill: var(--v-acc); } 100% { fill: var(--v-dim); } }
+@keyframes v-rb-s4 { 0%, 70% { fill: var(--v-dim); } 73%, 94% { fill: var(--v-acc); } 100% { fill: var(--v-dim); } }
+.v-rb-l1 { animation: v-rb-l1 6s linear infinite; }
+.v-rb-l2 { animation: v-rb-l2 6s linear infinite; }
+.v-rb-l3 { animation: v-rb-l3 6s linear infinite; }
+.v-rb-l4 { animation: v-rb-l4 6s linear infinite; }
+@keyframes v-rb-l1 { 0%, 12% { fill: var(--v-mid); } 15%, 30% { fill: var(--v-fg); } 33%, 100% { fill: var(--v-mid); } }
+@keyframes v-rb-l2 { 0%, 30% { fill: var(--v-mid); } 33%, 50% { fill: var(--v-fg); } 53%, 100% { fill: var(--v-mid); } }
+@keyframes v-rb-l3 { 0%, 50% { fill: var(--v-mid); } 53%, 70% { fill: var(--v-fg); } 73%, 100% { fill: var(--v-mid); } }
+@keyframes v-rb-l4 { 0%, 70% { fill: var(--v-mid); } 73%, 94% { fill: var(--v-acc); } 100% { fill: var(--v-mid); } }
+.v-rb-check {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: v-rb-check 6s var(--ease-out) infinite;
+}
+@keyframes v-rb-check {
+  0%, 73% { stroke-dashoffset: 30; }
+  80%, 94% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 30; }
+}
+.v-rb-time {
+  animation: v-rb-time 6s linear infinite;
+}
+@keyframes v-rb-time { 0%, 73% { opacity: 0; } 78%, 94% { opacity: 1; fill: var(--v-acc); } 100% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   .pv * {
     animation: none !important;
@@ -196,5 +277,17 @@
   .v-curve,
   .v-check {
     stroke-dashoffset: 0;
+  }
+  .v-rb-mine,
+  .v-rb-s1,
+  .v-rb-s2,
+  .v-rb-s3,
+  .v-rb-s4,
+  .v-rb-l4,
+  .v-rb-time {
+    fill: var(--v-acc);
+  }
+  .v-rb-walker {
+    transform: translateX(64px);
   }
 }

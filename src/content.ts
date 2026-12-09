@@ -398,6 +398,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "smartcine",
+    name: "SmartCine",
+    line: "Conversational movie recommender: hybrid collaborative filtering, semantic and plot search, DPP re-ranking for variety.",
+    tags: ["Recommender Systems", "NLP", "Python"],
+    year: "2024",
+    visual: "cine",
+    links: [
+      { label: "Live Site", href: "https://arinsrini.github.io/SmartCine/" },
+      { label: "Repo", href: "https://github.com/ArinSrini/SmartCine" },
+      { label: "Paper", href: "https://doi.org/10.1109/ICSCSS64956.2025.11501030" },
+    ],
+  },
+  {
     id: "bwka",
     name: "BWKA vs ALO vs GWO",
     line: "Reproducible comparison of three nature-inspired optimizers on twelve benchmark functions, with extended experiments.",
@@ -410,17 +423,13 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "smartcine",
-    name: "SmartCine",
-    line: "Conversational movie recommender: hybrid collaborative filtering, semantic and plot search, DPP re-ranking for variety.",
-    tags: ["Recommender Systems", "NLP", "Python"],
-    year: "2024",
-    visual: "cine",
-    links: [
-      { label: "Live Site", href: "https://arinsrini.github.io/SmartCine/" },
-      { label: "Repo", href: "https://github.com/ArinSrini/SmartCine" },
-      { label: "Paper", href: "https://doi.org/10.1109/ICSCSS64956.2025.11501030" },
-    ],
+    id: "bites",
+    name: "Remote Bites",
+    line: "Queue-less campus food ordering: order from class, leave when the app says, collect as it's plated. It never oversells the last samosa.",
+    tags: ["React Native", "NestJS", "Redis", "Postgres"],
+    year: "2026",
+    visual: "bites",
+    links: [{ label: "Repo", href: "https://github.com/ArinSrini/Remote-Bites" }],
   },
   {
     id: "voice",
@@ -439,15 +448,6 @@ export const projects: Project[] = [
     year: "2024",
     visual: "restore",
     links: [{ label: "Repo", href: "https://github.com/ArinSrini/High-Quality-Image-Restoration-Following-Human-Instructions" }],
-  },
-  {
-    id: "bites",
-    name: "Remote Bites",
-    line: "Order ahead, skip the canteen queue, make the afternoon class. Built with friends for our campus.",
-    tags: ["Flutter", "React", "Node.js"],
-    year: "2023",
-    visual: "bites",
-    links: [{ label: "Repo", href: "https://github.com/ArinSrini/Remote-Bites" }],
   },
   {
     id: "street",
