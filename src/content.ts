@@ -224,9 +224,9 @@ export const threads: Thread[] = [
     motif: "product",
     nodes: [
       {
-        when: "2023",
+        when: "2023–26",
         title: "Remote Bites, Queue-Less Campus Ordering",
-        body: "Order ahead and skip the canteen queue. Later extended to printing and other hostel services.",
+        body: "Order from class and skip the canteen queue. Designed and partly built in 2023, completed in 2026 as diner and kitchen apps on one shared API, with printing and campus-store services alongside.",
         href: "https://github.com/ArinSrini/Remote-Bites",
         linkLabel: "Repo",
       },
