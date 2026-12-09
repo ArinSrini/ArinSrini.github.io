@@ -2,7 +2,7 @@
 
 ## Idea
 
-The site is about one claim: systems that turn scattered data into answers people can trust. The hero makes it
+The site is about one claim: intelligent systems that turn complex data into reliable decisions. The hero makes it
 literal. The portrait condenses out of a labelled embedding space (retrieval, agents, GraphRAG…) and dissolves
 back into it as you scroll away. Everything else stays quiet so the work can speak.
 
