@@ -168,6 +168,13 @@ export const threads: Thread[] = [
         body: "Autonomous workflows chain decomposition, retrieval, synthesis and report generation, cutting the time to a business-ready report by 73% for stakeholders worldwide.",
         org: "thorogood",
       },
+      {
+        when: "Dec 2026",
+        title: "VeriGraph, Graph-RAG That Proves Its Answers",
+        body: "An open-source agentic Graph-RAG where an NLI verifier checks every sentence against its evidence, re-queries what it can’t prove, and refuses when nothing holds. It caught 23 of 24 planted false claims.",
+        href: "https://github.com/ArinSrini/VeriGraph",
+        linkLabel: "Repo",
+      },
     ],
   },
   {
