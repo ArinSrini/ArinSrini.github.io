@@ -142,6 +142,74 @@ function Bites() {
   );
 }
 
+/* VeriGraph: a question sets a three-hop route across the knowledge graph (lamps light
+   segment by segment, as on a signal-box panel), the drafted claims are verified one by one,
+   a false one is struck and healed by a re-query, and only then is the answer released.
+   Verdict lamps are position lights: a horizontal row is "stop", vertical is "clear". */
+function Veri() {
+  const lattice: [number, number][] = [
+    [24, 40], [54, 40], [90, 40], [120, 40], [140, 58],
+    [24, 72], [54, 72], [90, 72], [140, 108], [24, 108], [54, 138], [90, 146],
+  ];
+  const routeNodes: [number, number, string][] = [
+    [24, 138, "q"], [54, 108, "a"], [90, 108, "b"], [112, 86, "c"], [140, 86, "d"],
+  ];
+  const segs = [
+    "M24 138 L54 108",
+    "M54 108 L90 108",
+    "M90 108 L112 86",
+    "M112 86 L140 86",
+  ];
+  const rows = [52, 86, 120];
+  const lamp = (cls: string, y: number) => (
+    <g className={`vg-lamp ${cls}`} transform={`translate(173 ${y})`}>
+      <g className="vg-lamp-row">
+        <circle cx="0" cy="-4.2" r="1.7" />
+        <circle cx="0" cy="0" r="1.7" />
+        <circle cx="0" cy="4.2" r="1.7" />
+      </g>
+    </g>
+  );
+  return (
+    <>
+      {/* the panel: background track */}
+      <path
+        d="M24 40 H140 M24 72 H90 M24 40 V138 M54 40 V72 M90 40 V72 M90 72 L120 40 M120 40 L140 58 M140 58 V108 M24 108 H54 M54 138 L90 146 M90 108 L108 126 H140 M140 86 V108"
+        className="v-line vg-track"
+      />
+      {lattice.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="2.4" className="v-cell" />
+      ))}
+      {/* heal branch, lit only on re-query */}
+      <path d="M90 108 L108 126 H140" className="vg-route vg-heal" pathLength={1} />
+      <circle cx="140" cy="126" r="3.6" className="vg-node vg-n-heal" />
+      {/* the proven route */}
+      {segs.map((d, i) => (
+        <path key={i} d={d} className={`vg-route vg-s${i + 1}`} pathLength={1} />
+      ))}
+      {routeNodes.map(([x, y, k]) => (
+        <circle key={k} cx={x} cy={y} r={k === "q" ? 4.6 : 3.6} className={`vg-node vg-n-${k}`} />
+      ))}
+      <text x="58" y="100" className="v-mono vg-label">etcd</text>
+      <text x="120" y="78" className="v-mono vg-label">raft</text>
+
+      {/* the proof sheet */}
+      <rect x="160" y="18" width="104" height="146" rx="10" className="v-ticket" />
+      <rect x="170" y="27" width="30" height="13" rx="2.5" className="vg-berth" />
+      <text x="185" y="37" className="v-mono vg-head" textAnchor="middle">1A04</text>
+      {rows.map((y, i) => (
+        <g key={y}>
+          {lamp(`vg-l${i + 1}`, y + 4)}
+          <path d={`M184 ${y} H${i === 1 ? 252 : 246} M184 ${y + 9} H${i === 0 ? 226 : 236}`} className={`vg-claim vg-c${i + 1}`} />
+        </g>
+      ))}
+      <path d="M180 120 H250 M180 129 H240" className="vg-strike" />
+      <path d="M184 120 H250 M184 129 H232" className="vg-claim vg-c3b" />
+      <text x="212" y="155" className="v-mono vg-proven" textAnchor="middle">3/3 proven</text>
+    </>
+  );
+}
+
 function Fighter() {
   return (
     <>
@@ -178,7 +246,7 @@ function Chain() {
   );
 }
 
-const map = { cine: Cine, voice: Voice, restore: Restore, optim: Optim, bites: Bites, fighter: Fighter, chain: Chain };
+const map = { cine: Cine, voice: Voice, restore: Restore, optim: Optim, bites: Bites, fighter: Fighter, chain: Chain, veri: Veri };
 
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
   const C = map[kind];

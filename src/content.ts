@@ -392,7 +392,7 @@ export type Project = {
   line: string;
   tags: string[];
   year: string;
-  visual: "cine" | "voice" | "restore" | "optim" | "bites" | "fighter" | "chain";
+  visual: "cine" | "voice" | "restore" | "optim" | "bites" | "fighter" | "chain" | "veri";
   links: { label: string; href: string }[];
 };
 
@@ -421,6 +421,15 @@ export const projects: Project[] = [
       { label: "Repo", href: "https://github.com/ArinSrini/BWKA-ALO-GWO-Comparative-Analysis" },
       { label: "Paper", href: "https://doi.org/10.1109/IEEECONF64992.2025.10962946" },
     ],
+  },
+  {
+    id: "verigraph",
+    name: "VeriGraph",
+    line: "Agentic Graph-RAG that proves every sentence before showing it. It struck 23 of 24 planted false claims, and refuses rather than guesses.",
+    tags: ["LangGraph", "Graph-RAG", "NLI", "Next.js"],
+    year: "2026",
+    visual: "veri",
+    links: [{ label: "Repo", href: "https://github.com/ArinSrini/VeriGraph" }],
   },
   {
     id: "bites",
