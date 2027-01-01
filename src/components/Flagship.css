@@ -172,7 +172,6 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  min-height: 3.6em;
   padding: 14px 18px 16px;
   border-top: 1px solid var(--line);
   font-size: 0.95rem;
@@ -200,10 +199,25 @@
   height: 20px;
   margin-top: 2px;
 }
-.orb-slot:empty {
-  width: 0;
-  margin: 0;
+/* The slot keeps its width when idle (a small dot stands in for the orb), so text never shifts sideways. */
+.orb-slot:empty::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 7px auto 0;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
 }
-.diagram-caption:has(.orb-slot:empty) {
-  gap: 0;
+.caption-stack {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.caption-stack > * {
+  grid-area: 1 / 1;
+}
+.caption-ghost {
+  visibility: hidden;
 }

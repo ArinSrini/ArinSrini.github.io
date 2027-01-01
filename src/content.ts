@@ -530,7 +530,7 @@ export const publications: Publication[] = [
     title: "Improving Modern Warfare using Autonomous Manoeuvring of Combat Vehicles",
     venue: "ICEM 2024 · ESTCON 2024 · Sabah, Malaysia",
     year: "2024",
-    authors: "Srinivasan Arindham, Dr. Narayanan Ganesh, Arvind Sriram, Arvind Venkat Ramanan",
+    authors: "Srinivasan Arindham, Dr. Narayanan Ganesh, Ajay Sriram, Arvind Venkat Ramanan",
     role: "Conceived & Led · Accepted",
     summary:
       "Studies architectures for the autonomous manoeuvring of combat vehicles, focused on how a system should commit to an action in real time when its environment carries high-variance uncertainty.",

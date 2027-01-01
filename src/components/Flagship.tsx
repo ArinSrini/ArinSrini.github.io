@@ -46,6 +46,8 @@ function edgePath(a: NodeId, b: NodeId) {
 }
 
 type OrbState = "working" | "searching" | "solving" | "connecting" | "weaving" | "composing" | "breathing";
+const IDLE = "Hover a stage, or run an example query.";
+
 const steps: { on: NodeId[]; status: string; orb?: OrbState }[] = [
   { on: ["q"], status: "“How did our brand do in Southeast Asia last quarter?”", orb: "breathing" },
   { on: ["plan"], status: "Planning: splitting it into 3 sub-questions…", orb: "weaving" },
@@ -55,6 +57,8 @@ const steps: { on: NodeId[]; status: string; orb?: OrbState }[] = [
   { on: ["report"], status: "Drafting the report…", orb: "composing" },
   { on: ["report"], status: "Report ready. Every claim traced to its agent and source." },
 ];
+
+const CAPTIONS = [...new Set([IDLE, ...Object.values(nodes).map((n) => n.info), ...steps.map((s) => s.status)])];
 
 export function Flagship() {
   const [hover, setHover] = useState<NodeId | null>(null);
@@ -75,7 +79,7 @@ export function Flagship() {
   const lit = new Set<NodeId>(step >= 0 ? steps[step].on : []);
   const running = step >= 0 && step < steps.length - 1;
   const orb = step >= 0 && !hover ? steps[step].orb : undefined;
-  const caption = hover ? nodes[hover].info : step >= 0 ? steps[step].status : "Hover a stage, or run an example query.";
+  const caption = hover ? nodes[hover].info : step >= 0 ? steps[step].status : IDLE;
 
   return (
     <article className="flag reveal" aria-labelledby="flag-title">
@@ -122,8 +126,13 @@ export function Flagship() {
             <span className="run-dot" aria-hidden /> Run an Example
           </button>
         </div>
-        <svg viewBox="0 0 660 440" className={`diagram${step >= 0 ? " is-running" : ""}`} role="img">
-          <title>Question to planner, three parallel agents using a vector index and knowledge graph, synthesis, report.</title>
+        {/* No <title> here: browsers show it as a native tooltip that floats over the nodes. */}
+        <svg
+          viewBox="0 0 660 440"
+          className={`diagram${step >= 0 ? " is-running" : ""}`}
+          role="group"
+          aria-label="Question to planner, three parallel agents using a vector index and knowledge graph, synthesis, report."
+        >
           <defs>
             <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
               <circle cx="1" cy="1" r="0.8" className="grid-dot" />
@@ -176,7 +185,16 @@ export function Flagship() {
           <span className="orb-slot" aria-hidden>
             {orb && <ThinkingOrb key={orb} state={orb} size={20} theme={theme} paused={reduced} />}
           </span>
-          <span>{caption}</span>
+          {/* Every possible caption is laid out invisibly in the same cell, so the caption is always
+              as tall as its longest text and hovering never resizes (and jolts) the pinned diagram. */}
+          <span className="caption-stack">
+            {CAPTIONS.map((t) => (
+              <span key={t} className="caption-ghost" aria-hidden>
+                {t}
+              </span>
+            ))}
+            <span className="caption-live">{caption}</span>
+          </span>
         </figcaption>
       </figure>
       </BorderBeam>
